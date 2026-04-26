@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Jan Lönnqvist · Senior Creative (Concept) · We Are Social</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #101010;
+    --accent: #ff2d2d;
+    --accent-soft: #ff6b6b;
+    --text: #faf5ef;
+    --text-dim: rgba(250,245,239,0.55);
+    --text-muted: rgba(250,245,239,0.22);
+    --border: rgba(250,245,239,0.07);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', -apple-system, sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+#scroll-spacer { height: 1200vh; }
+
+#webgl { position: fixed; inset: 0; z-index: 1; }
+
+.cursor { position: fixed; width: 20px; height: 20px; border: 2px solid var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: width 0.3s, height 0.3s, background 0.3s; mix-blend-mode: difference; }
+.cursor.hover { width: 56px; height: 56px; background: rgba(255,45,45,0.1); }
+.cursor-dot { position: fixed; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); }
+
+#loader { position: fixed; inset: 0; background: var(--bg); z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; transition: opacity 0.8s ease, visibility 0.8s; }
+#loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-logo { height: 36px; width: auto; filter: brightness(10); animation: loaderPulse 1.5s ease-in-out infinite; }
+.loader-bar { width: 100px; height: 2px; background: var(--border); border-radius: 1px; overflow: hidden; }
+.loader-bar-fill { height: 100%; width: 0%; background: var(--accent); animation: loaderFill 1.8s ease-in-out forwards; }
+@keyframes loaderPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes loaderFill { to { width: 100%; } }
+
+nav { position: fixed; top: 0; left: 0; right: 0; padding: 28px 48px; display: flex; justify-content: space-between; align-items: center; z-index: 100; }
+.nav-logo img { height: 28px; width: auto; filter: brightness(10); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; transition: color 0.3s; cursor: none; }
+.nav-links a:hover { color: var(--accent); }
+
+.zone { position: fixed; z-index: 50; pointer-events: none; opacity: 0; transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.zone.active { opacity: 1; pointer-events: auto; }
+
+.zone-hero { bottom: 14vh; left: 6vw; max-width: 580px; transform: translateY(40px); }
+.zone-hero.active { transform: translateY(0); }
+.hero-label { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; display: flex; align-items: center; gap: 14px; }
+.hero-label::before { content: ''; width: 32px; height: 2px; background: var(--accent); }
+.hero-name { font-family: 'Outfit', sans-serif; font-size: clamp(56px, 10vw, 110px); font-weight: 900; line-height: 0.88; letter-spacing: -0.04em; margin-bottom: 24px; }
+.hero-name .outline { -webkit-text-stroke: 1.5px var(--text); -webkit-text-fill-color: transparent; }
+.hero-role { font-size: 15px; font-weight: 400; color: var(--text-dim); line-height: 1.7; max-width: 440px; }
+.hero-role strong { color: var(--text); font-weight: 500; }
+
+.zone-side { top: 50%; max-width: 440px; transform: translateY(-50%); }
+.zone-side.left { left: 6vw; transform: translateY(-50%) translateX(-60px); }
+.zone-side.left.active { transform: translateY(-50%) translateX(0); }
+.zone-side.right { right: 6vw; text-align: right; transform: translateY(-50%) translateX(60px); }
+.zone-side.right.active { transform: translateY(-50%) translateX(0); }
+.zone-label { font-size: 9px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+.zone-side.right .zone-label { justify-content: flex-end; }
+.zone-label::before { content: ''; width: 20px; height: 2px; }
+.zone-label.hot { color: var(--accent); }
+.zone-label.hot::before { background: var(--accent); }
+.zone-label.cool { color: var(--text-dim); }
+.zone-label.cool::before { background: var(--text-muted); }
+.zone-label.mix { background: linear-gradient(90deg, var(--accent), var(--accent-soft)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.zone-label.mix::before { background: linear-gradient(90deg, var(--accent), var(--accent-soft)); }
+
+.zone-title { font-family: 'Outfit', sans-serif; font-size: clamp(28px, 4vw, 48px); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 16px; }
+.zone-text { font-size: 14px; font-weight: 400; color: var(--text-dim); line-height: 1.8; }
+.zone-text .hl { color: var(--text); font-weight: 500; }
+.zone-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.zone-side.right .zone-tags { justify-content: flex-end; }
+.tag { padding: 7px 14px; font-size: 11px; font-weight: 500; letter-spacing: 0.02em; border-radius: 100px; border: 1px solid var(--border); color: var(--text-dim); transition: all 0.3s; }
+.tag:hover { border-color: var(--accent); color: var(--accent); }
+.tag.rd { border-color: rgba(255,45,45,0.25); color: var(--accent); }
+.zone-period { font-size: 11px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.04em; margin-bottom: 6px; }
+
+.zone-cta { top: 50%; left: 50%; transform: translate(-50%, -50%) translateY(40px); text-align: center; max-width: 560px; }
+.zone-cta.active { transform: translate(-50%, -50%) translateY(0); }
+.cta-title { font-family: 'Outfit', sans-serif; font-size: clamp(40px, 6vw, 72px); font-weight: 900; letter-spacing: -0.03em; line-height: 1; margin-bottom: 16px; }
+.cta-title .grad { background: linear-gradient(135deg, var(--accent), var(--accent-soft)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.cta-text { font-size: 15px; color: var(--text-dim); line-height: 1.7; margin-bottom: 36px; }
+.cta-buttons { display: flex; gap: 14px; justify-content: center; }
+.btn { padding: 14px 30px; font-size: 11px; font-weight: 600; font-family: inherit; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 6px; transition: all 0.3s; cursor: none; }
+.btn-primary { background: var(--accent); color: white; border: none; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,45,45,0.3); }
+.btn-secondary { background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+.progress-bar { position: fixed; top: 0; left: 0; height: 2px; background: var(--accent); z-index: 101; width: 0%; transition: width 0.1s; }
+.zone-marker { position: fixed; right: 48px; bottom: 48px; font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); z-index: 100; }
+.zone-marker .num { color: var(--accent); margin-right: 10px; font-weight: 600; }
+.scroll-hint { position: fixed; bottom: 48px; left: 50%; transform: translateX(-50%); font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); z-index: 100; opacity: 1; transition: opacity 0.5s; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.scroll-hint.hidden { opacity: 0; }
+.scroll-line { width: 1px; height: 32px; background: linear-gradient(to bottom, var(--accent), transparent); animation: scrollPulse 2s infinite; }
+@keyframes scrollPulse { 0%, 100% { opacity: 0.3; transform: scaleY(0.6); } 50% { opacity: 1; transform: scaleY(1); } }
+
+@media (max-width: 768px) {
+    body { cursor: auto; } .cursor, .cursor-dot { display: none; }
+    nav { padding: 20px 24px; } .nav-links { display: none; }
+    .zone-hero { left: 5vw; right: 5vw; bottom: 10vh; }
+    .zone-side { max-width: 85vw; }
+    .zone-side.left { left: 5vw; } .zone-side.right { right: 5vw; }
+    .zone-marker { right: 24px; bottom: 24px; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+    <img class="loader-logo" src="logo.png" alt="We Are Social">
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<canvas id="webgl"></canvas>
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+    <div class="nav-logo"><img src="logo.png" alt="We Are Social"></div>
+    <div class="nav-links">
+        <a href="#" onclick="scrollToZone(0);return false;">Start</a>
+        <a href="#" onclick="scrollToZone(5);return false;">Experience</a>
+        <a href="#" onclick="scrollToZone(9);return false;">Contact</a>
+    </div>
+</nav>
+
+<div class="zone zone-hero active" data-zone="0">
+    <div class="hero-label">Senior Creative (Concept) · Amsterdam</div>
+    <h1 class="hero-name">JAN<br><span class="outline">LÖNNQVIST</span></h1>
+    <p class="hero-role">10+ years turning <strong>brand strategy into campaigns that land</strong>. From art direction at Valve to EMEA-wide campaigns at GLS and DHL — concept development, visual storytelling, and creative direction rooted in how people actually consume content.</p>
+</div>
+
+<div class="zone zone-side left" data-zone="1">
+    <div class="zone-label hot">Creative Process</div>
+    <h2 class="zone-title">Insight to<br>Execution</h2>
+    <p class="zone-text">A decade of leading creative from <span class="hl">brief to shipped campaign</span>. Concept development rooted in cultural context. Presenting ideas to stakeholders and clients. Overseeing production while keeping the creative sharp. The full loop — exactly what We Are Social's Creative Department runs on.</p>
+    <div class="zone-tags"><span class="tag rd">Concept Development</span><span class="tag rd">Art Direction</span><span class="tag">Presentations</span><span class="tag">Production</span></div>
+</div>
+
+<div class="zone zone-side right" data-zone="2">
+    <div class="zone-label cool">Current Role</div>
+    <div class="zone-period">2024 — Present</div>
+    <h2 class="zone-title">GLS Group</h2>
+    <p class="zone-text">Group Graphic Designer — <span class="hl">campaign concepts and key visuals across 40+ countries</span>. Social content, event campaigns, and internal communications. Developing creative that adapts across cultures and markets while maintaining a consistent brand voice.</p>
+    <div class="zone-tags"><span class="tag rd">40+ Countries</span><span class="tag rd">Campaign Concepts</span><span class="tag">Social Content</span><span class="tag">Events</span></div>
+</div>
+
+<div class="zone zone-side left" data-zone="3">
+    <div class="zone-label hot">Freelance</div>
+    <div class="zone-period">Feb 2024 — Aug 2024</div>
+    <h2 class="zone-title">DHL Supply<br>Chain</h2>
+    <p class="zone-text">Senior Graphic Designer. Campaign development across <span class="hl">12+ markets and 26 locations</span>. Social, digital, email, and event assets from concept through production. Launch campaign delivered <span class="hl">20% of targeted leads in month one</span>.</p>
+    <div class="zone-tags"><span class="tag rd">12+ Markets</span><span class="tag rd">Multi-Channel</span><span class="tag">Social + Digital</span></div>
+</div>
+
+<div class="zone zone-side right" data-zone="4">
+    <div class="zone-label cool">Full-time</div>
+    <div class="zone-period">Sep 2022 — Feb 2024</div>
+    <h2 class="zone-title">Rituals</h2>
+    <p class="zone-text">Visual Specialist — <span class="hl">seasonal campaign concepts for global retail</span>. In-store design, packaging, and point-of-sale visuals. Key campaigns: <span class="hl">Hammam and Legend of the Dragon</span>.</p>
+    <div class="zone-tags"><span class="tag rd">Campaign Concepts</span><span class="tag rd">Visual Storytelling</span><span class="tag">Retail</span></div>
+</div>
+
+<div class="zone zone-side left" data-zone="5">
+    <div class="zone-label hot">Contract</div>
+    <div class="zone-period">Apr 2022 — Sep 2022</div>
+    <h2 class="zone-title">HelloFresh</h2>
+    <p class="zone-text">Creative / DTP — design and production across <span class="hl">Benelux and France</span>. Cross-functional collaboration with marketing, product, and development. Fast-paced, deadline-driven delivery across multiple parallel projects.</p>
+    <div class="zone-tags"><span class="tag rd">Cross-Functional</span><span class="tag rd">Multi-Market</span><span class="tag">Production</span></div>
+</div>
+
+<div class="zone zone-side right" data-zone="6">
+    <div class="zone-label cool">Foundation</div>
+    <div class="zone-period">2013 — 2020</div>
+    <h2 class="zone-title">Agency &<br>In-House</h2>
+    <p class="zone-text"><span class="hl">Art Director at Valve</span>: concept development, visual storytelling, creative direction, and client presentations. <span class="hl">Graphic Artist at IKEA Group</span>: brand campaigns and sustainability initiatives. Plus five years across Helsinki agencies building deep <span class="hl">campaign craft and production expertise</span>.</p>
+    <div class="zone-tags"><span class="tag rd">Art Direction</span><span class="tag rd">Client Presentations</span><span class="tag">IKEA</span><span class="tag">Valve</span></div>
+</div>
+
+<div class="zone zone-side left" data-zone="7">
+    <div class="zone-label mix">Capabilities</div>
+    <h2 class="zone-title">What I<br>Deliver</h2>
+    <p class="zone-text"><span class="hl">Campaign concepts</span> from insight to execution. <span class="hl">Visual storytelling</span> for social-first content — stills, video, motion. <span class="hl">Stakeholder presentations</span> that sell ideas. Full <span class="hl">Adobe Creative Suite and Figma</span>. After Effects and Premiere Pro for content creation.</p>
+    <div class="zone-tags"><span class="tag rd">Concept</span><span class="tag rd">Adobe CC</span><span class="tag rd">Figma</span><span class="tag">After Effects</span><span class="tag">Premiere Pro</span></div>
+</div>
+
+<div class="zone zone-side right" data-zone="8">
+    <div class="zone-label mix">Why WAS</div>
+    <h2 class="zone-title">Socially<br>Native</h2>
+    <p class="zone-text">We Are Social builds campaigns from <span class="hl">cultural insight outward</span> — and that's how I've always worked. A decade of creating campaigns that adapt across cultures (40+ countries at GLS, 12+ markets at DHL) has trained a reflex for what resonates on-platform versus what just looks good in a deck.<br><br>Bringing <span class="hl">art direction, concept craft, and production fluency</span> to a team that ships socially-led work for the world's biggest brands. Based in Amsterdam, ready to build.</p>
+</div>
+
+<div class="zone zone-cta" data-zone="9">
+    <h2 class="cta-title">Let's<br><span class="grad">Make</span></h2>
+    <p class="cta-text">Ready to bring campaign thinking, visual storytelling, and creative direction to We Are Social Amsterdam.</p>
+    <div class="cta-buttons">
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank" class="btn btn-primary">View Portfolio</a>
+        <a href="mailto:jan.lonnqvist@windowslive.com" class="btn btn-secondary">Get in Touch</a>
+    </div>
+</div>
+
+<div class="zone-marker"><span class="num">01</span><span id="zoneLabel">START</span></div>
+<div class="scroll-hint" id="scrollHint">Scroll<div class="scroll-line"></div></div>
+<div id="scroll-spacer"></div>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+const isMobile = /Mobi|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
+
+const cursor = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+let mouseX = innerWidth / 2, mouseY = innerHeight / 2;
+let cursorX = mouseX, cursorY = mouseY;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+document.querySelectorAll('a, .btn').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('done'), 2200);
+
+const canvas = document.getElementById('webgl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x101010);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x101010, 0.012);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 1000);
+camera.position.set(0, 0, 20);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.4, 0.4, 0.85));
+
+// ── ENVIRONMENT MAP ──
+const pmremGenerator = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+envScene.add(new THREE.Mesh(
+    new THREE.IcosahedronGeometry(100, 4),
+    new THREE.ShaderMaterial({
+        side: THREE.BackSide, uniforms: {},
+        vertexShader: `varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: `varying vec3 vP; void main() {
+            vec3 d = normalize(vP); float t = d.y * 0.5 + 0.5;
+            vec3 c = mix(vec3(0.03, 0.02, 0.02), vec3(0.06, 0.04, 0.04), t);
+            c += vec3(1.0, 0.18, 0.18) * smoothstep(0.85, 1.0, dot(d, normalize(vec3(1.0, 0.8, -0.5)))) * 0.5;
+            c += vec3(1.0, 0.42, 0.42) * smoothstep(0.88, 1.0, dot(d, normalize(vec3(-0.8, 0.3, 0.7)))) * 0.35;
+            gl_FragColor = vec4(c, 1.0);
+        }`
+    })
+));
+const envMap = pmremGenerator.fromScene(envScene, 0.04).texture;
+scene.environment = envMap;
+
+// ── 3D LOGO — flat plane with actual logo, rotating in space ──
+const logoTexture = new THREE.TextureLoader().load('logo.png');
+logoTexture.colorSpace = THREE.SRGBColorSpace;
+
+const logoW = 7, logoH = logoW * (144 / 212);
+const planeGeo = new THREE.PlaneGeometry(logoW, logoH);
+
+const logoMat = new THREE.MeshBasicMaterial({
+    map: logoTexture,
+    transparent: true,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+});
+
+const cMesh = new THREE.Mesh(planeGeo, logoMat);
+scene.add(cMesh);
+
+// ── GHOST TRAILS ──
+const ghostLogos = [];
+const ghostCount = 8;
+for (let i = 0; i < ghostCount; i++) {
+    const ghostMat = new THREE.MeshBasicMaterial({
+        map: logoTexture,
+        transparent: true,
+        side: THREE.DoubleSide,
+        opacity: 0.12 - i * 0.013,
+        depthWrite: false,
+    });
+    const ghost = new THREE.Mesh(planeGeo, ghostMat);
+    scene.add(ghost);
+    ghostLogos.push(ghost);
+}
+
+
+// ── ORBITING DOTS ──
+const dotMat = new THREE.MeshPhysicalMaterial({
+    color: 0xff2d2d, metalness: 0.3, roughness: 0.2,
+    emissive: 0xff2d2d, emissiveIntensity: 0.4, envMap, envMapIntensity: 1.0,
+});
+
+const bigDot = new THREE.Mesh(new THREE.SphereGeometry(0.4, 32, 32), dotMat);
+scene.add(bigDot);
+const smallDot = new THREE.Mesh(new THREE.SphereGeometry(0.22, 32, 32), dotMat.clone());
+scene.add(smallDot);
+
+const orbitDots = [];
+for (let i = 0; i < 6; i++) {
+    const size = 0.06 + Math.random() * 0.12;
+    const dm = new THREE.MeshPhysicalMaterial({
+        color: i % 2 === 0 ? 0xff2d2d : 0xfaf5ef,
+        emissive: i % 2 === 0 ? 0xff2d2d : 0xfaf5ef,
+        emissiveIntensity: i % 2 === 0 ? 0.6 : 0.1,
+        transparent: true, opacity: 0.7,
+    });
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(size, 16, 16), dm);
+    scene.add(dot);
+    orbitDots.push({ mesh: dot, radius: 4.5 + Math.random() * 3, speed: 0.3 + Math.random() * 0.5, offset: Math.random() * Math.PI * 2, yOffset: (Math.random() - 0.5) * 4 });
+}
+
+// ── ORBITING RINGS ──
+const ringGroup = new THREE.Group();
+const ring1 = new THREE.Mesh(new THREE.TorusGeometry(5.5, 0.015, 16, 120),
+    new THREE.MeshStandardMaterial({ color: 0xff2d2d, emissive: 0xff2d2d, emissiveIntensity: 0.3, metalness: 0.8, roughness: 0.2, transparent: true, opacity: 0.15 }));
+ring1.rotation.x = Math.PI * 0.5;
+ringGroup.add(ring1);
+
+const ring2 = new THREE.Mesh(new THREE.TorusGeometry(6.8, 0.01, 16, 120),
+    new THREE.MeshStandardMaterial({ color: 0xfaf5ef, emissive: 0xfaf5ef, emissiveIntensity: 0.1, metalness: 0.8, roughness: 0.2, transparent: true, opacity: 0.08 }));
+ring2.rotation.x = Math.PI * 0.35;
+ring2.rotation.z = Math.PI * 0.2;
+ringGroup.add(ring2);
+scene.add(ringGroup);
+
+// ── FLOATING PARTICLES ──
+const particleCount = 180;
+const pGeo = new THREE.BufferGeometry();
+const pPos = new Float32Array(particleCount * 3);
+const pBasePos = [];
+for (let i = 0; i < particleCount; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const r = 8 + Math.random() * 20;
+    pPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+    pPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+    pPos[i*3+2] = r * Math.cos(phi);
+    pBasePos.push({ x: pPos[i*3], y: pPos[i*3+1], z: pPos[i*3+2] });
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pCanvas = document.createElement('canvas'); pCanvas.width = 32; pCanvas.height = 32;
+const pCtx = pCanvas.getContext('2d');
+const pGrad = pCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+pGrad.addColorStop(0, 'rgba(255,45,45,1)');
+pGrad.addColorStop(0.4, 'rgba(255,45,45,0.3)');
+pGrad.addColorStop(1, 'rgba(255,45,45,0)');
+pCtx.fillStyle = pGrad; pCtx.fillRect(0, 0, 32, 32);
+scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({
+    size: 0.1, map: new THREE.CanvasTexture(pCanvas), color: 0xff2d2d,
+    transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+})));
+
+// ── LIGHTING ──
+scene.add(new THREE.AmbientLight(0x1a1010, 0.4));
+const keyLight = new THREE.DirectionalLight(0xffffff, 0.9);
+keyLight.position.set(8, 12, 10); scene.add(keyLight);
+const redLight = new THREE.PointLight(0xff2d2d, 2.0, 40);
+redLight.position.set(-8, 5, 8); scene.add(redLight);
+const warmLight = new THREE.PointLight(0xfaf5ef, 1.4, 40);
+warmLight.position.set(8, -5, -6); scene.add(warmLight);
+const accentLight = new THREE.PointLight(0xff6b6b, 0.8, 30);
+accentLight.position.set(-4, -6, 5); scene.add(accentLight);
+const rimLight = new THREE.DirectionalLight(0xff2d2d, 0.4);
+rimLight.position.set(-5, -3, -10); scene.add(rimLight);
+
+// ── SCROLL ──
+let scroll = 0, targetScroll = 0;
+const scrollHeight = document.getElementById('scroll-spacer').offsetHeight - innerHeight;
+const zones = document.querySelectorAll('.zone');
+const zoneLabel = document.getElementById('zoneLabel');
+const scrollHint = document.getElementById('scrollHint');
+const progressBar = document.getElementById('progressBar');
+const zoneNames = ['START', 'CREATIVE', 'GLS GROUP', 'DHL', 'RITUALS', 'HELLOFRESH', 'FOUNDATION', 'CAPABILITIES', 'WHY WAS', 'CONNECT'];
+const zoneThresholds = [0, 0.08, 0.17, 0.27, 0.37, 0.47, 0.57, 0.67, 0.78, 0.90];
+let currentZone = 0;
+
+window.addEventListener('scroll', () => { targetScroll = scrollY / scrollHeight; }, { passive: true });
+window.scrollToZone = function(index) { window.scrollTo({ top: zoneThresholds[index] * scrollHeight, behavior: 'smooth' }); };
+
+// ── ANIMATION ──
+const clock = new THREE.Clock();
+
+function animate() {
+    requestAnimationFrame(animate);
+    const time = clock.getElapsedTime();
+    scroll += (targetScroll - scroll) * 0.06;
+
+    if (!isMobile) {
+        cursorX += (mouseX - cursorX) * 0.1;
+        cursorY += (mouseY - cursorY) * 0.1;
+        cursor.style.left = cursorX + 'px';
+        cursor.style.top = cursorY + 'px';
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top = mouseY + 'px';
+    }
+
+    progressBar.style.width = (scroll * 100) + '%';
+
+    let newZone = 0;
+    for (let i = zoneThresholds.length - 1; i >= 0; i--) {
+        if (scroll >= zoneThresholds[i] - 0.03) { newZone = i; break; }
+    }
+    if (newZone !== currentZone) { currentZone = newZone; zoneLabel.textContent = zoneNames[currentZone]; }
+    zones.forEach((zone, i) => zone.classList.toggle('active', i === currentZone));
+    scrollHint.classList.toggle('hidden', scroll > 0.03);
+    document.querySelector('.zone-marker .num').textContent = String(currentZone + 1).padStart(2, '0');
+
+    // Logo slab motion — identical to 4cee C shape animation
+    const scrollRotation = scroll * Math.PI * 4;
+    cMesh.rotation.y = time * 0.2 + scrollRotation;
+    cMesh.rotation.x = Math.sin(time * 0.15) * 0.3 + scroll * 1.2;
+    cMesh.rotation.z = Math.cos(time * 0.1) * 0.15 + Math.sin(scroll * Math.PI * 3) * 0.4;
+
+    const scalePulse = 1.0 + Math.sin(time * 0.5) * 0.05;
+    cMesh.scale.setScalar(scalePulse);
+
+
+    // Ghost trails
+    for (let i = 0; i < ghostCount; i++) {
+        const delay = (i + 1) * 0.12;
+        const pastTime = time - delay;
+        const pastScroll = Math.max(0, scroll - delay * 0.02);
+        const pastScrollRotation = pastScroll * Math.PI * 4;
+
+        ghostLogos[i].rotation.y = pastTime * 0.2 + pastScrollRotation;
+        ghostLogos[i].rotation.x = Math.sin(pastTime * 0.15) * 0.3 + pastScroll * 1.2;
+        ghostLogos[i].rotation.z = Math.cos(pastTime * 0.1) * 0.15 + Math.sin(pastScroll * Math.PI * 3) * 0.4;
+
+        const ghostScale = scalePulse * (1 + (i + 1) * 0.03);
+        ghostLogos[i].scale.setScalar(ghostScale);
+    }
+
+    // Orbiting dots
+    const bigDotAngle = time * 0.4 + scroll * Math.PI * 2;
+    const bigDotRadius = 4.2 + Math.sin(time * 0.6) * 0.5;
+    bigDot.position.x = Math.cos(bigDotAngle) * bigDotRadius;
+    bigDot.position.y = Math.sin(bigDotAngle) * bigDotRadius + Math.sin(time * 0.3) * 0.8;
+    bigDot.position.z = Math.sin(bigDotAngle * 0.7) * 2;
+
+    const smallDotAngle = -time * 0.6 + scroll * Math.PI * 3;
+    const smallDotRadius = 3.5 + Math.cos(time * 0.8) * 0.4;
+    smallDot.position.x = Math.cos(smallDotAngle) * smallDotRadius;
+    smallDot.position.y = Math.sin(smallDotAngle) * smallDotRadius + Math.cos(time * 0.5) * 1.2;
+    smallDot.position.z = Math.cos(smallDotAngle * 0.5) * 1.5;
+
+    for (const od of orbitDots) {
+        const a = time * od.speed + od.offset + scroll * Math.PI;
+        od.mesh.position.x = Math.cos(a) * od.radius;
+        od.mesh.position.y = Math.sin(a) * od.radius * 0.6 + od.yOffset + Math.sin(time * 0.3 + od.offset) * 0.5;
+        od.mesh.position.z = Math.sin(a * 0.7) * od.radius * 0.3;
+    }
+
+    // Rings
+    ringGroup.rotation.y = time * 0.06 + scroll * 0.5;
+    ringGroup.rotation.x = Math.sin(time * 0.04) * 0.1;
+    ring1.rotation.z = time * 0.1;
+    ring2.rotation.z = -time * 0.07;
+
+    // Particles
+    const pArr = pGeo.attributes.position.array;
+    for (let i = 0; i < particleCount; i++) {
+        const idx = i * 3, bp = pBasePos[i];
+        pArr[idx] = bp.x + Math.sin(time * 0.2 + i * 0.5) * 0.5;
+        pArr[idx+1] = bp.y + Math.cos(time * 0.15 + i * 0.3) * 0.4;
+        pArr[idx+2] = bp.z + Math.sin(time * 0.1 + i * 0.2) * 0.3;
+    }
+    pGeo.attributes.position.needsUpdate = true;
+
+    // Lights
+    redLight.intensity = 2.0 + Math.sin(time * 0.5) * 0.4;
+    warmLight.intensity = 1.4 + Math.cos(time * 0.4) * 0.3;
+    accentLight.intensity = 0.8 + Math.sin(time * 0.6) * 0.2;
+
+    // Camera
+    const mx = (mouseX / innerWidth - 0.5) * 2;
+    const my = (mouseY / innerHeight - 0.5) * -2;
+    const camAngle = scroll * Math.PI * 3;
+    const camRadius = 18 + Math.sin(scroll * Math.PI * 2.5) * 4 - scroll * 3;
+    const camHeight = Math.sin(scroll * Math.PI * 2) * 3.5 + Math.cos(scroll * Math.PI * 3.4) * 2;
+    camera.position.x = Math.sin(camAngle) * camRadius + mx * 1.2;
+    camera.position.y = camHeight + my * 0.8;
+    camera.position.z = Math.cos(camAngle) * camRadius;
+    camera.lookAt(0, 0, 0);
+
+    composer.render();
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+    composer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
